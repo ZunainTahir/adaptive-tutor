@@ -32,3 +32,10 @@ python -m pytest
 python scripts/run_baselines.py
 ```
 Builds past-only features, runs five baselines (majority, per-student mean, per-skill mean, per-problem mean, PFA) with student-level 5-fold CV, and appends one row per model to `results/results_table.csv`. The holdout students are not used until the final evaluation. Then open `notebooks/02_baselines_features.ipynb`.
+
+## Phase 3
+```powershell
+python -m pytest
+python scripts/train_models.py            # add --with-rbf for the slow RBF SVM
+```
+Compares logistic regression, decision tree, random forest, bagged trees, AdaBoost, histogram gradient boosting, calibrated linear SVM and a small MLP with the same student-level 5-fold CV. Appends to `results/results_table.csv`, writes `results/feature_importance.csv` and `results/oof_best_model.csv`. Then open `notebooks/03_model_comparison.ipynb`.
