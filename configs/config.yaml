@@ -1,0 +1,27 @@
+seed: 42
+
+paths:
+  raw_csv: data/raw/skill_builder_data.csv
+  clean_csv: data/interim/clean.csv
+  splits_csv: data/processed/student_splits.csv
+  audit_report: results/audit_report.json
+  results_table: results/results_table.csv
+  figures_dir: results/figures
+
+data:
+  encodings: [utf-8, latin-1]      # tried in order when reading the raw CSV
+  min_interactions_per_student: 10
+  multi_skill_rule: first          # first = keep one row per order_id | explode = keep one row per (order_id, skill_id)
+
+features:
+  prior_correct: 0.66              # fixed smoothing prior (rounded overall accuracy from the audit)
+  m_user: 5                        # pseudo-observations when smoothing a student's accuracy
+  m_user_skill: 3                  # same, for a student's accuracy on one skill
+  m_problem: 10                    # smoothing strength for problem difficulty
+  m_skill: 20                      # smoothing strength for skill difficulty
+  item_oof_splits: 5               # student groups for out-of-fold item encoding
+
+splits:
+  n_folds: 5
+  holdout_fraction: 0.15           # unseen students, touched only for final evaluation
+  tail_fraction: 0.20              # last 20% of each student's history = time-based test

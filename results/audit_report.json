@@ -1,0 +1,24 @@
+{
+  "raw_rows": 525534,
+  "raw_students": 4217,
+  "after_drop_missing": 459208,
+  "after_binary_correct": 459208,
+  "after_dedupe": 283105,
+  "after_min_interactions": 277540,
+  "final_rows": 277540,
+  "final_students": 3002,
+  "final_skills": 112,
+  "final_problems": 17705,
+  "overall_accuracy": 0.6585140880593788,
+  "max_history_length": 1061,
+  "students_per_fold": {
+    "-1": 450,
+    "0": 511,
+    "1": 511,
+    "2": 510,
+    "3": 510,
+    "4": 510
+  },
+  "holdout_rows": 43013,
+  "tail_rows": 56685
+}
