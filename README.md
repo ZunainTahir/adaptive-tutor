@@ -39,3 +39,11 @@ python -m pytest
 python scripts/train_models.py            # add --with-rbf for the slow RBF SVM
 ```
 Compares logistic regression, decision tree, random forest, bagged trees, AdaBoost, histogram gradient boosting, calibrated linear SVM and a small MLP with the same student-level 5-fold CV. Appends to `results/results_table.csv`, writes `results/feature_importance.csv` and `results/oof_best_model.csv`. Then open `notebooks/03_model_comparison.ipynb`.
+
+## Phase 4
+```powershell
+python -m pytest
+python scripts/run_mastery.py        # BKT alone, and gradient boosting with BKT features (about 10-20 minutes)
+python scripts/run_clustering.py     # learner segments (a few seconds)
+```
+`run_mastery.py` appends two rows to `results/results_table.csv` and writes `results/oof_mastery.csv` and `results/bkt_params.csv`. `run_clustering.py` writes `results/students_clusters.csv`, `cluster_profiles.csv`, `cluster_model_selection.csv` and `cluster_summary.json`. Then open `notebooks/04_mastery_and_clustering.ipynb`.

@@ -21,6 +21,18 @@ features:
   m_skill: 20                      # smoothing strength for skill difficulty
   item_oof_splits: 5               # student groups for out-of-fold item encoding
 
+bkt:
+  max_len: 25                      # opportunities per student and skill used when fitting
+  n_iter: 25                       # EM iterations
+  min_seqs: 30                     # skills with fewer sequences use the pooled parameters
+  oof_splits: 5                    # student groups for out-of-fold BKT features
+
+clustering:
+  k_min: 2
+  k_max: 8
+  k_choice: [3, 6]                 # pick k with the best silhouette inside this range (interpretable segments)
+  n_seeds: 10                      # k-means restarts for the stability check
+
 splits:
   n_folds: 5
   holdout_fraction: 0.15           # unseen students, touched only for final evaluation
