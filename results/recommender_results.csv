@@ -1,0 +1,5 @@
+phase,model,dataset,protocol,auc_mean,rmse_mean,weak_precision_at_n,notes
+phase5_recommender,Popularity (problem mean),assistments2009,per_student_20pct_problem_holdout,0.683444654359885,0.45243376093370513,0.4582417582417582,base rate of wrong answers 0.344
+phase5_recommender,Content-based (skill profile + difficulty),assistments2009,per_student_20pct_problem_holdout,0.7563806367108057,0.4261484881846879,0.4672771672771673,base rate of wrong answers 0.344
+phase5_recommender,User-kNN collaborative,assistments2009,per_student_20pct_problem_holdout,0.7952475118570359,0.41708128406802647,0.49157509157509155,base rate of wrong answers 0.344
+phase5_recommender,Latent factor (biased ALS),assistments2009,per_student_20pct_problem_holdout,0.7998198288589037,0.40988358276373765,0.47710622710622713,base rate of wrong answers 0.344

@@ -47,3 +47,11 @@ python scripts/run_mastery.py        # BKT alone, and gradient boosting with BKT
 python scripts/run_clustering.py     # learner segments (a few seconds)
 ```
 `run_mastery.py` appends two rows to `results/results_table.csv` and writes `results/oof_mastery.csv` and `results/bkt_params.csv`. `run_clustering.py` writes `results/students_clusters.csv`, `cluster_profiles.csv`, `cluster_model_selection.csv` and `cluster_summary.json`. Then open `notebooks/04_mastery_and_clustering.ipynb`.
+
+## Phase 5
+```powershell
+python -m pytest
+python scripts/run_recommender.py    # recommenders (about 1-3 minutes on the real data)
+python scripts/run_simulation.py     # simulated classroom + teaching policies (about 1-2 minutes; needs results/bkt_params.csv)
+```
+`run_recommender.py` compares a popularity baseline, a content-based model, user-kNN collaborative filtering and biased ALS matrix factorisation on a per-student 20% problem holdout. `run_simulation.py` builds simulated students from the BKT parameters of Phase 4, trains two Q-learning teachers, and compares them with heuristic policies and an oracle in four scenarios (base, forgetting, noisy answers, slow learners), with bootstrap intervals and paired gains. Results are appended to `results/results_table.csv` and saved as `recommender_results.csv`, `policy_results.csv`, `policy_training_curve.csv`. Then open `notebooks/05_recommender_and_policy.ipynb`.

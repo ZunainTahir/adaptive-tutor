@@ -37,3 +37,33 @@ splits:
   n_folds: 5
   holdout_fraction: 0.15           # unseen students, touched only for final evaluation
   tail_fraction: 0.20              # last 20% of each student's history = time-based test
+
+recommender:
+  test_fraction: 0.20              # share of each student's distinct problems held out
+  min_problems: 10                 # students with fewer distinct problems are skipped
+  knn_k: 40
+  als_factors: 16
+  als_reg: 8.0
+  als_iters: 12
+  top_n: 10                        # list length for ranking metrics
+  max_users: 4000                  # subsample students for speed (None = all)
+
+policy:
+  n_skills: 8                      # skills used in the simulator (most-fitted skills from bkt_params.csv)
+  horizon: 40                      # questions per simulated student
+  n_train_students: 3000           # per Q-learning episode batch
+  n_eval_students: 2000
+  n_episodes: 80
+  alpha: 0.2
+  gamma: 0.97
+  eps_start: 0.5
+  eps_end: 0.05
+  prereq_penalty: 0.25             # learning-rate multiplier when the prerequisite is not known
+  mastery_threshold: 0.95
+  ability_sd: 0.35                 # lognormal sd of per-student learning-rate multiplier
+  scenarios:
+    base:        {forget: 0.0,  slip_add: 0.0,  guess_add: 0.0,  lr_mult: 1.0}
+    forgetting:  {forget: 0.02, slip_add: 0.0,  guess_add: 0.0,  lr_mult: 1.0}
+    noisy:       {forget: 0.0,  slip_add: 0.10, guess_add: 0.10, lr_mult: 1.0}
+    slow:        {forget: 0.0,  slip_add: 0.0,  guess_add: 0.0,  lr_mult: 0.6}
+  n_boot: 500
