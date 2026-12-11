@@ -49,7 +49,8 @@ def main():
     q_base.policy_table().to_csv(out / "policy_q_table_base.csv", index=False)
 
     policies = [Heuristic("random"), Heuristic("round_robin")] + [Heuristic(s) for s in STRATEGIES
-                                                                  if s != "round_robin"] + [q_base, q_all, Oracle()]
+                                                                  if s != "round_robin"] + [Heuristic("weakest", pc["teacher_forget"]), Heuristic("spaced", pc["teacher_forget"]),
+                                                                  q_base, q_all, Oracle()]
     rows, per_student = [], {}
     for sname, sc in scen.items():
         results = {}

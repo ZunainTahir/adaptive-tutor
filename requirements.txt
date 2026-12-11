@@ -8,3 +8,5 @@ jupyter
 ipykernel
 pyyaml
 pytest
+streamlit
+python-docx

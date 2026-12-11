@@ -67,3 +67,7 @@ policy:
     noisy:       {forget: 0.0,  slip_add: 0.10, guess_add: 0.10, lr_mult: 1.0}
     slow:        {forget: 0.0,  slip_add: 0.0,  guess_add: 0.0,  lr_mult: 0.6}
   n_boot: 500
+  teacher_forget: 0.02             # belief fade per step for the 'forgetting-aware' tutor variant
+
+final:
+  n_boot: 300                      # student-level bootstrap resamples for holdout confidence intervals

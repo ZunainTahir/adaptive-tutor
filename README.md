@@ -55,3 +55,15 @@ python scripts/run_recommender.py    # recommenders (about 1-3 minutes on the re
 python scripts/run_simulation.py     # simulated classroom + teaching policies (about 1-2 minutes; needs results/bkt_params.csv)
 ```
 `run_recommender.py` compares a popularity baseline, a content-based model, user-kNN collaborative filtering and biased ALS matrix factorisation on a per-student 20% problem holdout. `run_simulation.py` builds simulated students from the BKT parameters of Phase 4, trains two Q-learning teachers, and compares them with heuristic policies and an oracle in four scenarios (base, forgetting, noisy answers, slow learners), with bootstrap intervals and paired gains. Results are appended to `results/results_table.csv` and saved as `recommender_results.csv`, `policy_results.csv`, `policy_training_curve.csv`. Then open `notebooks/05_recommender_and_policy.ipynb`.
+
+## Phase 6
+```powershell
+python -m pip install streamlit python-docx
+python -m pytest
+python scripts/run_simulation.py     # re-run: adds forgetting-aware tutor variants
+python scripts/run_ablation.py       # feature-group ablation (about as slow as run_mastery.py)
+python scripts/run_final.py          # FINAL holdout evaluation: run ONCE, after all decisions are made
+python scripts/make_report.py        # writes reports/final_report.md and .docx from results/
+streamlit run app/streamlit_app.py   # interactive demo
+```
+`run_final.py` refuses to run twice (use `--force` only to reproduce the same run), because re-running it while tuning would turn the holdout into a development set. Then open `notebooks/06_final_evaluation.ipynb`.

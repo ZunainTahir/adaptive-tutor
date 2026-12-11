@@ -33,8 +33,9 @@ def select(env, strategy, rng):
 
 
 class Heuristic:
-    def __init__(self, strategy):
-        self.strategy, self.name = strategy, f"Heuristic: {strategy}"
+    def __init__(self, strategy, teacher_forget=0.0):
+        self.strategy, self.teacher_forget = strategy, teacher_forget
+        self.name = f"Heuristic: {strategy}" + (" (forgetting-aware belief)" if teacher_forget > 0 else "")
 
     def act(self, env, rng):
         return select(env, self.strategy, rng)

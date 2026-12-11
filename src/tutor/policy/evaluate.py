@@ -5,7 +5,7 @@ from tutor.simulator.env import TutorEnv
 
 
 def run(policy, table, prereq, scenario, cfg, n, seed, policy_seed=0):
-    env = TutorEnv(table, prereq, scenario, cfg, n, seed)
+    env = TutorEnv(table, prereq, scenario, cfg, n, seed, getattr(policy, "teacher_forget", 0.0))
     rng = np.random.RandomState(policy_seed)
     K, H = env.K, env.H
     first80 = np.full(n, H + 1.0)
